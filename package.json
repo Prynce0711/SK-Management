@@ -1,0 +1,22 @@
+{
+  "name": "sk-management",
+  "version": "1.0.0",
+  "description": "",
+  "main": "SK management/server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node \"SK management/server.js\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Prynce0711/SK-Management.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Prynce0711/SK-Management/issues"
+  },
+  "homepage": "https://github.com/Prynce0711/SK-Management#readme"
+}

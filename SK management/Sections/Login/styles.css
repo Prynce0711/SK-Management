@@ -220,6 +220,25 @@ input::placeholder {
   transform: translateY(0);
 }
 
+.auth-links {
+  margin-top: 4px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.auth-links a {
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-links a:hover {
+  text-decoration: underline;
+  color: var(--accent-hover);
+}
+
 .error-message {
   margin: 4px 0;
   padding: 12px 16px;

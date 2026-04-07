@@ -196,6 +196,8 @@ function sanitizeNullableText(value) {
   return sanitized || null;
 }
 
+const MIN_PASSWORD_LENGTH = 6;
+
 async function normalizeOrgChartPositions() {
   const positions = await all(
     `
@@ -464,6 +466,123 @@ app.post("/api/login", async (request, response, next) => {
         username: user.username,
         fullName: user.full_name,
       },
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.post("/api/register", async (request, response, next) => {
+  try {
+    const fullName = sanitizeText(request.body.fullName || "");
+    const username = sanitizeText(request.body.username);
+    const password = sanitizeText(request.body.password);
+
+    if (!username || !password) {
+      response
+        .status(400)
+        .json({ message: "Username and password are required." });
+      return;
+    }
+
+    if (username.length < 3) {
+      response
+        .status(400)
+        .json({ message: "Username must be at least 3 characters long." });
+      return;
+    }
+
+    if (password.length < MIN_PASSWORD_LENGTH) {
+      response.status(400).json({
+        message: `Password must be at least ${MIN_PASSWORD_LENGTH} characters long.`,
+      });
+      return;
+    }
+
+    const existingUser = await get(
+      "SELECT id FROM users WHERE LOWER(username) = LOWER(?)",
+      [username],
+    );
+
+    if (existingUser) {
+      response
+        .status(409)
+        .json({ message: "Username already exists. Please use another one." });
+      return;
+    }
+
+    const result = await run(
+      "INSERT INTO users (username, password, full_name) VALUES (?, ?, ?)",
+      [username, password, fullName || null],
+    );
+
+    const createdUser = await get(
+      "SELECT id, username, full_name FROM users WHERE id = ?",
+      [result.lastID],
+    );
+
+    response.status(201).json({
+      success: true,
+      message: "Registration successful.",
+      user: {
+        id: createdUser.id,
+        username: createdUser.username,
+        fullName: createdUser.full_name,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.post("/api/change-password", async (request, response, next) => {
+  try {
+    const username = sanitizeText(request.body.username);
+    const currentPassword = sanitizeText(request.body.currentPassword);
+    const newPassword = sanitizeText(request.body.newPassword);
+
+    if (!username || !currentPassword || !newPassword) {
+      response.status(400).json({
+        message:
+          "Username, current password, and new password are all required.",
+      });
+      return;
+    }
+
+    if (newPassword.length < MIN_PASSWORD_LENGTH) {
+      response.status(400).json({
+        message: `New password must be at least ${MIN_PASSWORD_LENGTH} characters long.`,
+      });
+      return;
+    }
+
+    if (currentPassword === newPassword) {
+      response.status(400).json({
+        message: "New password must be different from the current password.",
+      });
+      return;
+    }
+
+    const user = await get(
+      "SELECT id FROM users WHERE LOWER(username) = LOWER(?) AND password = ?",
+      [username, currentPassword],
+    );
+
+    if (!user) {
+      response.status(401).json({
+        message: "Invalid username or current password.",
+      });
+      return;
+    }
+
+    await run("UPDATE users SET password = ? WHERE id = ?", [
+      newPassword,
+      user.id,
+    ]);
+
+    response.json({
+      success: true,
+      message: "Password changed successfully.",
     });
   } catch (error) {
     next(error);
