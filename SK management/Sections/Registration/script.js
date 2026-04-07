@@ -103,7 +103,10 @@ if (registrationForm) {
       });
 
       registrationForm.reset();
-      showFeedback("Registration successful. Redirecting to login...", "success");
+      showFeedback(
+        "Registration successful. Redirecting to login...",
+        "success",
+      );
 
       window.setTimeout(() => {
         window.location.assign(buildSectionUrl("Login/login.html"));

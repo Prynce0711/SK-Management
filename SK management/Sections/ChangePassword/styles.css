@@ -37,7 +37,12 @@ body {
     "Segoe UI",
     sans-serif;
   color: var(--text);
-  background: linear-gradient(135deg, var(--accent) 0%, #001d5a 50%, var(--accent) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--accent) 0%,
+    #001d5a 50%,
+    var(--accent) 100%
+  );
   background-size: 320% 320%;
   animation: gradientShift 13s ease infinite;
 }
@@ -65,8 +70,16 @@ body {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 16% 82%, rgba(252, 209, 22, 0.15) 0%, transparent 40%),
-    radial-gradient(circle at 82% 18%, rgba(206, 17, 38, 0.1) 0%, transparent 40%);
+    radial-gradient(
+      circle at 16% 82%,
+      rgba(252, 209, 22, 0.15) 0%,
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 82% 18%,
+      rgba(206, 17, 38, 0.1) 0%,
+      transparent 40%
+    );
   pointer-events: none;
 }
 
@@ -184,7 +197,11 @@ input::placeholder {
   font: inherit;
   font-weight: 600;
   color: #fff;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--accent) 0%,
+    var(--accent-hover) 100%
+  );
   cursor: pointer;
   transition: all 0.2s ease;
   box-shadow: var(--shadow-sm);

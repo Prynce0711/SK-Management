@@ -85,7 +85,9 @@ if (changePasswordForm) {
     }
 
     if (newPassword === currentPassword) {
-      showFeedback("New password must be different from your current password.");
+      showFeedback(
+        "New password must be different from your current password.",
+      );
       return;
     }
 
@@ -103,7 +105,10 @@ if (changePasswordForm) {
       });
 
       changePasswordForm.reset();
-      showFeedback("Password changed successfully. Redirecting to login...", "success");
+      showFeedback(
+        "Password changed successfully. Redirecting to login...",
+        "success",
+      );
 
       window.setTimeout(() => {
         window.location.assign(buildSectionUrl("Login/login.html"));
